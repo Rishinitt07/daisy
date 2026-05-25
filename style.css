@@ -1,0 +1,255 @@
+/* style.css */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(
+    to bottom,
+    #fff8e7,
+    #fffdf7,
+    #fef6d8,
+    #dff6ff
+  );
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+
+/* Main Container */
+
+.container{
+  text-align:center;
+  z-index:10;
+  padding:20px;
+  animation:fadeIn 2s ease;
+}
+
+/* Greeting */
+
+.time-box h2{
+  font-size:2rem;
+  color:#7b5e57;
+  margin-bottom:10px;
+}
+
+#clock{
+  font-size:1.1rem;
+  color:#555;
+}
+
+/* Bouquet */
+
+.bouquet{
+  font-size:5rem;
+  margin:25px 0;
+  animation:sway 4s ease-in-out infinite;
+  filter:drop-shadow(0 0 20px rgba(255,255,255,0.8));
+}
+
+/* Main Text */
+
+.message h1{
+  font-family:'Great Vibes',cursive;
+  font-size:4rem;
+  color:#5c4b51;
+  margin-bottom:10px;
+}
+
+.message p{
+  font-size:1.3rem;
+  color:#6b5b5b;
+  animation:fadeText 3s infinite alternate;
+}
+
+/* Typing Effect */
+
+.typing{
+  overflow:hidden;
+  white-space:nowrap;
+  border-right:3px solid #5c4b51;
+  width:0;
+  animation:
+    typing 4s steps(30,end) forwards,
+    blink .8s infinite;
+}
+
+/* Music Button */
+
+#music-btn{
+  margin-top:30px;
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:#fff;
+  color:#5c4b51;
+  font-size:1rem;
+  cursor:pointer;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  transition:.3s;
+}
+
+#music-btn:hover{
+  transform:scale(1.08);
+  background:#ffe9a8;
+}
+
+/* Footer */
+
+footer{
+  position:absolute;
+  bottom:15px;
+  width:100%;
+  text-align:center;
+  color:#7d6b6b;
+  font-size:1rem;
+}
+
+/* Floating Flowers */
+
+.flower{
+  position:absolute;
+  font-size:2rem;
+  opacity:0.7;
+  animation:float 15s linear infinite;
+}
+
+.flower::before{
+  content:"🌼";
+}
+
+.flower1{
+  left:10%;
+  animation-duration:12s;
+}
+
+.flower2{
+  left:30%;
+  animation-duration:18s;
+}
+
+.flower3{
+  left:60%;
+  animation-duration:15s;
+}
+
+.flower4{
+  left:85%;
+  animation-duration:20s;
+}
+
+/* Sparkles */
+
+.sparkles::before,
+.sparkles::after{
+  content:"✨";
+  position:absolute;
+  font-size:1.5rem;
+  animation:twinkle 4s infinite alternate;
+}
+
+.sparkles::before{
+  top:20%;
+  left:20%;
+}
+
+.sparkles::after{
+  top:70%;
+  right:15%;
+}
+
+/* Animations */
+
+@keyframes float{
+  0%{
+    transform:translateY(100vh) rotate(0deg);
+    opacity:0;
+  }
+  10%{
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-120vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+@keyframes sway{
+  0%,100%{
+    transform:rotate(-3deg);
+  }
+  50%{
+    transform:rotate(3deg);
+  }
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes fadeText{
+  from{
+    opacity:0.7;
+  }
+  to{
+    opacity:1;
+  }
+}
+
+@keyframes typing{
+  from{
+    width:0;
+  }
+  to{
+    width:100%;
+  }
+}
+
+@keyframes blink{
+  50%{
+    border-color:transparent;
+  }
+}
+
+@keyframes twinkle{
+  from{
+    opacity:0.3;
+    transform:scale(1);
+  }
+  to{
+    opacity:1;
+    transform:scale(1.3);
+  }
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+  .message h1{
+    font-size:2.7rem;
+  }
+
+  .bouquet{
+    font-size:4rem;
+  }
+
+  .time-box h2{
+    font-size:1.6rem;
+  }
+
+}
